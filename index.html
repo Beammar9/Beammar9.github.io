@@ -1,0 +1,356 @@
+ HTML
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ระบบประสาทชีววิทยา ม.6 (Neurobiology)</title>
+    <style>
+        /* --- 1. SETTING & THEME (โทนสีเหลือง-น้ำตาล) --- */
+        :root {
+            --bg-color: #fdfaf4;       /* สีครีมขาวนวล */
+            --primary-color: #8c6239;  /* สีน้ำตาลช็อกโกแลต */
+            --secondary-color: #e6a100;/* สีเหลืองมัสตาร์ด */
+            --dark-color: #4a3319;     /* สีน้ำตาลเข้มเกือบดำ */
+            --light-brown: #f5ebd6;    /* สีน้ำตาลอ่อน/ครีม */
+            --card-bg: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif, 'ChulaCharas';
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--dark-color);
+            line-height: 1.6;
+        }
+
+        /* --- 2. NAVIGATION BAR --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background-color: var(--primary-color);
+            padding: 15px 0;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            z-index: 1000;
+        }
+
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        nav a {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: bold;
+            margin-left: 20px;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--secondary-color);
+        }
+
+        nav .logo {
+            font-size: 1.2rem;
+            color: var(--secondary-color);
+        }
+
+        /* --- 3. LAYOUT & SECTIONS --- */
+        section {
+            padding: 100px 20px 60px 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .hero {
+            background: linear-gradient(rgba(74, 51, 25, 0.8), rgba(140, 98, 57, 0.8)), url('https://images.unsplash.com/photo-1559757175-5700dde675bc?ixlib=rb-4.0.3') center/cover;
+            color: white;
+            text-align: center;
+            align-items: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: var(--secondary-color);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 800px;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 30px;
+            border-bottom: 4px solid var(--secondary-color);
+            padding-bottom: 10px;
+            display: inline-block;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            border-left: 5px solid var(--primary-color);
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card h3 {
+            color: var(--dark-color);
+            margin-bottom: 15px;
+        }
+
+        /* --- 4. INTERACTIVE QUIZ STYLE --- */
+        .quiz-container {
+            background-color: var(--light-brown);
+            padding: 30px;
+            border-radius: 15px;
+            margin-top: 20px;
+        }
+
+        .quiz-option {
+            display: block;
+            background: white;
+            padding: 12px 20px;
+            margin: 10px 0;
+            border-radius: 8px;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: all 0.2s;
+        }
+
+        .quiz-option:hover {
+            border-color: var(--primary-color);
+            background-color: #fffdf9;
+        }
+
+        button {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: background 0.3s;
+        }
+
+        button:hover {
+            background-color: var(--dark-color);
+        }
+
+        /* --- 5. BUTTON SCROLL TO TOP --- */
+        #scrollTopBtn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: var(--secondary-color);
+            color: var(--dark-color);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-weight: bold;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            cursor: pointer;
+        }
+
+        footer {
+            background-color: var(--dark-color);
+            color: var(--light-brown);
+            text-align: center;
+            padding: 20px 0;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav .container { flex-direction: column; }
+            nav a { margin: 10px 10px 0 10px; }
+            section { padding-top: 140px; }
+            .hero h1 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="container">
+            <div class="logo">🧠 Bio ม.6: Neurobiology</div>
+            <div class="nav-links">
+                <a href="#home">หน้าแรก</a>
+                <a href="#neuron">เซลล์ประสาท</a>
+                <a href="#impulse">การทำงาน</a>
+                <a href="#system">ระบบประสาท</a>
+                <a href="#quiz">ทดสอบความรู้</a>
+            </div>
+        </div>
+    </nav>
+
+    <section id="home" class="hero">
+        <h1>ระบบประสาทชีววิทยา ม.6</h1>
+        <p>เจาะลึกเครือข่ายการสื่อสารที่ซับซ้อนที่สุดในร่างกายมนุษย์ ตั้งแต่กระแสไฟฟ้าในเซลล์ประสาทไปจนถึงการสั่งการของสมอง</p>
+        <button onclick="location.href='#neuron'">เริ่มบทเรียน</button>
+    </section>
+
+    <section id="neuron">
+        <h2>1. โครงสร้างเซลล์ประสาท (Neuron)</h2>
+        <p>เซลล์ประสาทเป็นหน่วยที่เล็กที่สุดของระบบประสาท ทำหน้าที่รับส่งสัญญาณ แบ่งออกเป็นส่วนสำคัญดังนี้:</p>
+        <div class="grid">
+            <div class="card">
+                <h3>ตัวเซลล์ (Cell Body / Soma)</h3>
+                <p>มีนิวเคลียสและออร์แกเนลล์ ทำหน้าที่สังเคราะห์สารสื่อประสาทและควบคุมการเจริญเติบโตของเซลล์</p>
+            </div>
+            <div class="card">
+                <h3>เดนไดรต์ (Dendrite)</h3>
+                <p>ใยประสาทที่แตกแขนงยื่นออกจากตัวเซลล์ ทำหน้าที่ **"รับ"** กระแสประสาทจากเซลล์อื่นเข้าสู่ตัวเซลล์</p>
+            </div>
+            <div class="card">
+                <h3>แอกซอน (Axon)</h3>
+                <p>ใยประสาทขนาดยาว ยื่นออกจากตัวเซลล์ ทำหน้าที่ **"ส่ง"** กระแสประสาทออกจากตัวเซลล์ไปยังเซลล์เป้าหมาย</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="impulse" style="background-color: var(--light-brown);">
+        <div style="max-width: 1200px; margin: 0 auto; width: 100%;">
+            <h2>2. การเกิดกระแสประสาท (Nerve Impulse)</h2>
+            <p>การส่งสัญญาณประสาทเกิดจากการเปลี่ยนแปลงความต่างศักย์ไฟฟ้าที่เยื่อหุ้มเซลล์ โดยมี 4 ระยะสำคัญ:</p>
+            <div class="grid">
+                <div class="card">
+                    <h3>1. ระยะพัก (Resting State)</h3>
+                    <p>ความต่างศักย์อยู่ที่ประมาณ -70 mV ช่องโซเดียม-โพแทสเซียมปั๊มทำงาน (ส่ง 3Na+ ออก, 2K+ เข้า)</p>
+                </div>
+                <div class="card">
+                    <h3>2. ดีโพลาไรเซชัน (Depolarization)</h3>
+                    <p>เมื่อมีสิ่งเร้าถึงระดับ Threshold ช่อง Na+ เปิด โซเดียมไหลเข้าเซลล์อย่างรวดเร็ว ความต่างศักย์เปลี่ยนเป็นบวก (+30 mV)</p>
+                </div>
+                <div class="card">
+                    <h3>3. รีโพลาไรเซชัน (Repolarization)</h3>
+                    <p>ช่อง Na+ ปิด ช่อง K+ เปิด โพแทสเซียมไหลออกนอกเซลล์ เพื่อดึงความต่างศักย์กลับมาเป็นลบตามเดิม</p>
+                </div>
+                <div class="card">
+                    <h3>4. ไฮเพอร์โพลาไรเซชัน (Hyperpolarization)</h3>
+                    <p>ช่อง K+ ปิดช้า ทำให้โพแทสเซียมออกมากเกินไป ศักย์ไฟฟ้าดิ่งต่ำกว่าระยะพัก (-80 mV) ก่อนจะปรับเข้าสู่ระยะพักใหม่</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="system">
+        <h2>3. โครงสร้างระบบประสาทมนุษย์</h2>
+        <div class="grid">
+            <div class="card">
+                <h3>ระบบประสาทส่วนกลาง (CNS)</h3>
+                <p>ประกอบด้วย <strong>สมอง (Brain)</strong> และ <strong>ไขสันหลัง (Spinal Cord)</strong> ทำหน้าที่เป็นศูนย์กลางอัปเดต สั่งการ และประมวลผลข้อมูลทั้งหมดของร่างกาย</p>
+            </div>
+            <div class="card">
+                <h3>ระบบประสาทรอบนอก (PNS)</h3>
+                <p>ประกอบด้วยเส้นประสาทสมองและเส้นประสาทไขสันหลัง ทำหน้าที่รับสัญญาณจากสิ่งแวดล้อมเข้าสู่ CNS และนำคำสั่งจาก CNS ไปยังกล้ามเนื้อหรืออวัยวะ</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="quiz" style="background-color: var(--light-brown);">
+        <div style="max-width: 1200px; margin: 0 auto; width: 100%;">
+            <h2>💡 มินิ quiz ทดสอบความรู้</h2>
+            <div class="quiz-container">
+                <p><strong>คำถาม:</strong> ใยประสาทส่วนใดทำหน้าที่ "รับ" กระแสประสาทเข้าสู่ตัวเซลล์?</p>
+                <label class="quiz-option">
+                    <input type="radio" name="quiz" value="wrong1"> Axon (แอกซอน)
+                </label>
+                <label class="quiz-option">
+                    <input type="radio" name="quiz" value="correct"> Dendrite (เดนไดรต์)
+                </label>
+                <label class="quiz-option">
+                    <input type="radio" name="quiz" value="wrong2"> Myelin Sheath (เยื่อไมอีลิน)
+                </label>
+                <button onclick="checkAnswer()">ส่งคำตอบ</button>
+                <p id="quiz-result" style="margin-top: 15px; font-weight: bold;"></p>
+            </div>
+        </div>
+    </section>
+
+    <div id="scrollTopBtn" onclick="scrollToTop()">▲</div>
+
+    <footer>
+        <p>© 2026 เว็บไซต์สรุปบทเรียนชีววิทยา ม.6 | พัฒนาโดยผู้เชี่ยวชาญเพื่อการศึกษา</p>
+    </footer>
+
+    <script>
+        // ฟังก์ชันตรวจคำตอบ Quiz
+        function checkAnswer() {
+            const selected = document.querySelector('input[name="quiz"]:checked');
+            const resultElement = document.getElementById('quiz-result');
+            
+            if (!selected) {
+                resultElement.textContent = "❌ กรุณาเลือกคำตอบก่อนค่ะ/ครับ";
+                resultElement.style.color = "red";
+                return;
+            }
+            
+            if (selected.value === "correct") {
+                resultElement.textContent = "🎉 ถูกต้อง! เดนไดรต์ทำหน้าที่รับกระแสประสาทเข้าสู่ตัวเซลล์";
+                resultElement.style.color = "green";
+            } else {
+                resultElement.textContent = "❌ ยังไม่ถูกนะ ลองทบทวนข้อ 1 อีกครั้ง!";
+                resultElement.style.color = "red";
+            }
+        }
+
+        // เปิด-ปิดปุ่ม Scroll to Top ตามการเลื่อนหน้าจอ
+        const scrollTopBtn = document.getElementById("scrollTopBtn");
+        window.onscroll = function() {
+            if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+                scrollTopBtn.style.display = "flex";
+            } else {
+                scrollTopBtn.style.display = "none";
+            }
+        };
+
+        // ฟังก์ชันเลื่อนกลับขึ้นด้านบน
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+    </script>
+</body>
+</html>
